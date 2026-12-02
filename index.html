@@ -1,1 +1,189 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090d18;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111a2b;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #26334a;
+}
+.logo{font-size:22px;font-weight:bold;color:#ffbd35}
+.logo span{color:white}
+button{cursor:pointer}
+.login{
+ background:#ffbd35;
+ border:0;
+ padding:10px 16px;
+ border-radius:8px;
+ font-weight:bold;
+}
+.hero{
+ padding:35px 18px;
+ text-align:center;
+ background:linear-gradient(140deg,#192b4b,#101421);
+}
+.hero h1{color:#ffbd35;font-size:30px}
+.hero p{color:#c3cbd9}
+.container{max-width:650px;margin:25px auto;padding:0 15px}
+.card{
+ background:#141e30;
+ border:1px solid #293952;
+ border-radius:13px;
+ padding:20px;
+ margin-bottom:18px;
+}
+.card h2{font-size:19px;margin-top:0}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0 15px;
+ border:1px solid #394b66;
+ border-radius:8px;
+ background:#0c1422;
+ color:white;
+ font-size:15px;
+}
+.packages{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.package{
+ background:#0c1422;
+ border:1px solid #394b66;
+ padding:15px 8px;
+ border-radius:9px;
+ text-align:center;
+ cursor:pointer;
+}
+.package.active{
+ border:2px solid #ffbd35;
+ background:#293047;
+}
+.package strong{display:block;color:#ffbd35;margin-bottom:6px}
+.package small{color:#d3d9e4}
+.order{
+ background:#ffbd35;
+ color:#101522;
+ width:100%;
+ border:0;
+ padding:15px;
+ border-radius:9px;
+ font-weight:bold;
+ font-size:16px;
+}
+footer{text-align:center;padding:25px;color:#8792a5}
+.notice{color:#ffcf70;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PRIME <span>TOP UP</span></div>
+ <button class="login" onclick="alert('Login system coming soon!')">Login</button>
+</header>
+
+<section class="hero">
+ <h1>PRIME TOP UP</h1>
+ <p>Fast & Easy Game Top-Up Service</p>
+ <p>Welcome to PRIME TOP UP</p>
+</section>
+
+<main class="container">
+
+ <section class="card">
+  <h2>🔥 Free Fire Diamond Top Up</h2>
+  <label>Player UID</label>
+  <input id="uid" type="number" placeholder="Enter your Free Fire UID">
+
+  <label>Server</label>
+  <select id="server">
+   <option value="BD">Bangladesh</option>
+   <option value="Other">Other</option>
+  </select>
+ </section>
+
+ <section class="card">
+  <h2>💎 Select Diamond Package</h2>
+  <div class="packages" id="packages">
+   <div class="package" onclick="choose(this,'25 Diamonds',20)">
+    <strong>25 Diamonds</strong><small>৳20</small>
+   </div>
+   <div class="package" onclick="choose(this,'50 Diamonds',38)">
+    <strong>50 Diamonds</strong><small>৳38</small>
+   </div>
+   <div class="package" onclick="choose(this,'115 Diamonds',78)">
+    <strong>115 Diamonds</strong><small>৳78</small>
+   </div>
+   <div class="package" onclick="choose(this,'240 Diamonds',155)">
+    <strong>240 Diamonds</strong><small>৳155</small>
+   </div>
+   <div class="package" onclick="choose(this,'610 Diamonds',390)">
+    <strong>610 Diamonds</strong><small>৳390</small>
+   </div>
+   <div class="package" onclick="choose(this,'1240 Diamonds',780)">
+    <strong>1240 Diamonds</strong><small>৳780</small>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>📋 Order Summary</h2>
+  <p>UID: <strong id="showUID">Not entered</strong></p>
+  <p>Package: <strong id="showPackage">Not selected</strong></p>
+  <p>Total: <strong id="showPrice">৳0</strong></p>
+  <p class="notice">Demo version: Real payment is not enabled.</p>
+  <button class="order" onclick="placeOrder()">Continue</button>
+ </section>
+
+</main>
+
+<footer>
+ © 2026 PRIME TOP UP. All Rights Reserved.
+</footer>
+
+<script>
+let selectedPackage = '';
+let selectedPrice = 0;
+
+function choose(element,name,price){
+ document.querySelectorAll('.package').forEach(p=>p.classList.remove('active'));
+ element.classList.add('active');
+ selectedPackage=name;
+ selectedPrice=price;
+ document.getElementById('showPackage').textContent=name;
+ document.getElementById('showPrice').textContent='৳'+price;
+}
+
+function placeOrder(){
+ const uid=document.getElementById('uid').value.trim();
+ if(!uid){
+  alert('Please enter your Player UID');
+  return;
+ }
+ if(!selectedPackage){
+  alert('Please select a Diamond Package');
+  return;
+ }
+ document.getElementById('showUID').textContent=uid;
+ alert('This is a demo. Real ordering and payment are not enabled yet.');
+}
+</script>
+
+</body>
+</html>
+
