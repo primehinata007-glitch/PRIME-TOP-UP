@@ -4,186 +4,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRIME TOP UP</title>
+<meta name="theme-color" content="#080d1b">
+<title>PRIME TOP UP | Free Fire Diamond</title>
+<meta name="description" content="PRIME TOP UP - Free Fire Diamonds, Membership and gaming top-up services.">
 <style>
-*{box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- margin:0;
- background:#090d18;
- color:white;
  font-family:Arial,sans-serif;
+ background:#080d1b;color:white;
 }
 header{
- background:#111a2b;
- padding:18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #26334a;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 6%;
+ background:#101a30;
+ position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #243552;
 }
-.logo{font-size:22px;font-weight:bold;color:#ffbd35}
-.logo span{color:white}
-button{cursor:pointer}
-.login{
- background:#ffbd35;
- border:0;
- padding:10px 16px;
- border-radius:8px;
- font-weight:bold;
+.logo{font-size:22px;font-weight:bold;color:#36d9ff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+button{
+ border:0;border-radius:9px;padding:12px 17px;
+ background:#16b9e8;color:#06111d;
+ font-weight:bold;cursor:pointer;
 }
 .hero{
- padding:35px 18px;
- text-align:center;
- background:linear-gradient(140deg,#192b4b,#101421);
+ text-align:center;padding:75px 20px 65px;
+ background:linear-gradient(140deg,#142b51,#080d1b);
 }
-.hero h1{color:#ffbd35;font-size:30px}
-.hero p{color:#c3cbd9}
-.container{max-width:650px;margin:25px auto;padding:0 15px}
-.card{
- background:#141e30;
- border:1px solid #293952;
- border-radius:13px;
- padding:20px;
- margin-bottom:18px;
-}
-.card h2{font-size:19px;margin-top:0}
-input,select{
- width:100%;
- padding:14px;
- margin:8px 0 15px;
- border:1px solid #394b66;
- border-radius:8px;
- background:#0c1422;
- color:white;
- font-size:15px;
-}
-.packages{
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#35d8ff}
+.hero p{color:#b9c9df;line-height:1.7;margin-bottom:24px}
+section{padding:40px 6%}
+.heading{text-align:center;margin-bottom:28px}
+.heading h2{font-size:27px;color:#38d7ff}
+.heading p{color:#a8b6cb;margin-top:9px}
+.grid{
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
 }
-.package{
- background:#0c1422;
- border:1px solid #394b66;
- padding:15px 8px;
- border-radius:9px;
+.card{
+ background:#111e34;border:1px solid #293d5d;
+ border-radius:13px;padding:20px 12px;
  text-align:center;
- cursor:pointer;
 }
-.package.active{
- border:2px solid #ffbd35;
- background:#293047;
+.card h3{margin-bottom:12px}
+.price{font-size:19px;color:#39d9ff;font-weight:bold;margin:12px}
+.card button{width:100%}
+.notice{
+ background:#14233a;border-radius:12px;
+ padding:17px;margin-top:18px;color:#bdcde0;
+ line-height:1.7;
 }
-.package strong{display:block;color:#ffbd35;margin-bottom:6px}
-.package small{color:#d3d9e4}
-.order{
- background:#ffbd35;
- color:#101522;
- width:100%;
- border:0;
- padding:15px;
- border-radius:9px;
- font-weight:bold;
- font-size:16px;
+#order{max-width:550px;margin:auto}
+input{
+ width:100%;padding:14px;margin:9px 0;
+ border-radius:8px;border:1px solid #344b6b;
+ background:#0b1528;color:white;font-size:15px;
 }
-footer{text-align:center;padding:25px;color:#8792a5}
-.notice{color:#ffcf70;font-size:13px}
+select{
+ width:100%;padding:14px;margin:9px 0;
+ border-radius:8px;background:#0b1528;color:white;
+}
+footer{
+ text-align:center;padding:30px;
+ background:#101a30;color:#aebdd1;
+}
+@media(max-width:600px){
+ .hero h1{font-size:30px}
+ nav a{margin-left:7px;font-size:11px}
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">PRIME <span>TOP UP</span></div>
- <button class="login" onclick="alert('Login system coming soon!')">Login</button>
+ <div class="logo">PRIME TOP UP</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#diamonds">Diamonds</a>
+  <a href="#membership">Membership</a>
+  <a href="#order">Order</a>
+ </nav>
 </header>
 
-<section class="hero">
- <h1>PRIME TOP UP</h1>
- <p>Fast & Easy Game Top-Up Service</p>
- <p>Welcome to PRIME TOP UP</p>
+<div class="hero" id="home">
+ <h1>WELCOME TO <span>PRIME TOP UP</span></h1>
+ <p>Your Gaming Top-Up Destination.<br>
+ Free Fire Diamonds & Membership Packages.</p>
+ <button onclick="document.getElementById('diamonds').scrollIntoView({behavior:'smooth'})">
+  Explore Packages
+ </button>
+</div>
+
+<section id="diamonds">
+ <div class="heading">
+  <h2>💎 DIAMOND PACKAGES</h2>
+  <p>Select your desired diamond package</p>
+ </div>
+ <div class="grid" id="diamondGrid"></div>
 </section>
 
-<main class="container">
+<section id="membership">
+ <div class="heading">
+  <h2>👑 MEMBERSHIP</h2>
+  <p>Choose your membership package</p>
+ </div>
+ <div class="grid" id="membershipGrid"></div>
+</section>
 
- <section class="card">
-  <h2>🔥 Free Fire Diamond Top Up</h2>
-  <label>Player UID</label>
-  <input id="uid" type="number" placeholder="Enter your Free Fire UID">
-
-  <label>Server</label>
-  <select id="server">
-   <option value="BD">Bangladesh</option>
-   <option value="Other">Other</option>
-  </select>
- </section>
-
- <section class="card">
-  <h2>💎 Select Diamond Package</h2>
-  <div class="packages" id="packages">
-   <div class="package" onclick="choose(this,'25 Diamonds',20)">
-    <strong>25 Diamonds</strong><small>৳20</small>
-   </div>
-   <div class="package" onclick="choose(this,'50 Diamonds',38)">
-    <strong>50 Diamonds</strong><small>৳38</small>
-   </div>
-   <div class="package" onclick="choose(this,'115 Diamonds',78)">
-    <strong>115 Diamonds</strong><small>৳78</small>
-   </div>
-   <div class="package" onclick="choose(this,'240 Diamonds',155)">
-    <strong>240 Diamonds</strong><small>৳155</small>
-   </div>
-   <div class="package" onclick="choose(this,'610 Diamonds',390)">
-    <strong>610 Diamonds</strong><small>৳390</small>
-   </div>
-   <div class="package" onclick="choose(this,'1240 Diamonds',780)">
-    <strong>1240 Diamonds</strong><small>৳780</small>
-   </div>
+<section id="order">
+ <div class="heading">
+  <h2>PLACE YOUR ORDER</h2>
+  <p>Enter your Free Fire account details</p>
+ </div>
+ <div class="card">
+  <form id="orderForm">
+   <input id="uid" type="text" placeholder="Free Fire Player UID" required>
+   <input id="player" type="text" placeholder="Player Name (Optional)">
+   <input id="package" type="text" placeholder="Selected Package" readonly required>
+   <input id="price" type="text" placeholder="Package Price" readonly required>
+   <button type="submit" style="width:100%">Continue Order</button>
+  </form>
+  <div class="notice">
+   Note: This is the initial order interface.
+   Orders are not yet connected to Firebase or payment processing.
   </div>
- </section>
+ </div>
+</section>
 
- <section class="card">
-  <h2>📋 Order Summary</h2>
-  <p>UID: <strong id="showUID">Not entered</strong></p>
-  <p>Package: <strong id="showPackage">Not selected</strong></p>
-  <p>Total: <strong id="showPrice">৳0</strong></p>
-  <p class="notice">Demo version: Real payment is not enabled.</p>
-  <button class="order" onclick="placeOrder()">Continue</button>
- </section>
-
-</main>
+<section>
+ <div class="heading">
+  <h2>GOOGLE LOGIN</h2>
+  <p>Customer account login will be connected in the next step.</p>
+  <button onclick="alert('Google Authentication will be connected in the next setup step.')">
+   Sign in with Google
+  </button>
+ </div>
+</section>
 
 <footer>
- © 2026 PRIME TOP UP. All Rights Reserved.
+ <h3>PRIME TOP UP</h3>
+ <p>Gaming Top-Up Service</p>
+ <p>© 2026 PRIME TOP UP. All Rights Reserved.</p>
 </footer>
 
 <script>
-let selectedPackage = '';
-let selectedPrice = 0;
+const diamonds=[
+ ["25 Diamonds","25"],
+ ["50 Diamonds","50"],
+ ["115 Diamonds","115"],
+ ["240 Diamonds","240"],
+ ["355 Diamonds","355"],
+ ["610 Diamonds","610"],
+ ["1240 Diamonds","1240"],
+ ["2530 Diamonds","2530"]
+];
 
-function choose(element,name,price){
- document.querySelectorAll('.package').forEach(p=>p.classList.remove('active'));
- element.classList.add('active');
- selectedPackage=name;
- selectedPrice=price;
- document.getElementById('showPackage').textContent=name;
- document.getElementById('showPrice').textContent='৳'+price;
-}
+const memberships=[
+ ["Weekly Membership","Weekly"],
+ ["Monthly Membership","Monthly"]
+];
 
-function placeOrder(){
- const uid=document.getElementById('uid').value.trim();
- if(!uid){
-  alert('Please enter your Player UID');
-  return;
- }
- if(!selectedPackage){
-  alert('Please select a Diamond Package');
-  return;
- }
- document.getElementById('showUID').textContent=uid;
- alert('This is a demo. Real ordering and payment are not enabled yet.');
+function renderPackages(items,id){
+ const grid=document.getElementById(id);
+ items.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <h3>💎 ${item[0]}</h3>
+   <div class="price">Price: Set by Admin</div>
+   <button type="button">Select Package</button>
+  `;
+  card.querySelector("button").onclick=()=>{
+   document.getElementById("package").value=item[0];
+   document.getElementById("price").value="Price not configured";
+   document.getElementById("order").scrollIntoView({behavior:"smooth"});
+  };
+  grid.appendChild(card);
+ });
 }
+renderPackages(diamonds,"diamondGrid");
+renderPackages(memberships,"membershipGrid");
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Order interface is ready. Firebase order submission will be connected in the next step.");
+});
 </script>
-
 </body>
 </html>
-
