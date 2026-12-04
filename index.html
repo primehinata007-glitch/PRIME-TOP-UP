@@ -1,31 +1,392 @@
 
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>PRIME TOP UP | Free Fire Top Up</title>
+<meta name="description" content="PRIME TOP UP - Free Fire Diamonds and Membership">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d1b;color:white}
+header{background:#101a30;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #293d5d;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:bold;color:#35d8ff}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+button{background:#16b9e8;color:#06111d;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#263b5b;color:white}
+.hero{text-align:center;padding:65px 18px;background:linear-gradient(140deg,#142b51,#080d1b)}
+.hero h1{font-size:34px;margin-bottom:13px}
+.hero h1 span{color:#35d8ff}
+.hero p{color:#bdcde0;line-height:1.7;margin-bottom:20px}
+section{padding:38px 5%;scroll-margin-top:85px}
+.heading{text-align:center;margin-bottom:24px}
+.heading h2{color:#38d7ff;font-size:25px}
+.heading p{color:#a8b6cb;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#111e34;border:1px solid #293d5d;border-radius:13px;padding:18px 13px;text-align:center}
+.card h3{font-size:17px;margin-bottom:10px}
+.price{color:#39d9ff;font-weight:bold;margin:12px 0}
+.card button{width:100%}
+.panel{max-width:650px;margin:auto;background:#111e34;border:1px solid #293d5d;border-radius:13px;padding:18px}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border-radius:8px;border:1px solid #344b6b;background:#0b1528;color:white;font-size:15px}
+label{display:block;color:#cbd8e8;font-size:14px;margin-top:8px}
+.notice{background:#14233a;border-radius:9px;padding:13px;color:#c4d3e5;line-height:1.6;margin:13px 0;font-size:13px}
+.status{color:#7fe5a0;font-size:13px;overflow-wrap:anywhere}
+.order{background:#0b172b;border:1px solid #293d5d;border-radius:9px;padding:13px;margin:10px 0;text-align:left;overflow-wrap:anywhere}
+.order p{font-size:13px;color:#c4d3e5;margin:6px 0;line-height:1.5}
+.hidden{display:none!important}
+footer{text-align:center;padding:28px;background:#101a30;color:#aebdd1}
+@media(max-width:600px){.hero h1{font-size:27px}header{position:static}}
+</style>
+</head>
+<body>
 
-    function signedIn() {
-      return request.auth != null;
-    }
+<header>
+<div class="logo">PRIME TOP UP</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#diamonds">Diamonds</a>
+<a href="#membership">Membership</a>
+<a href="#order">Order</a>
+<a href="#history">My Orders</a>
+</nav>
+<button id="loginBtn">Google Login</button>
+<button id="logoutBtn" class="secondary hidden">Logout</button>
+</header>
 
-    function isAdmin() {
-      return signedIn()
-        && request.auth.uid == "ADMIN_UID_HERE";
-    }
+<div class="hero" id="home">
+<h1>WELCOME TO <span>PRIME TOP UP</span></h1>
+<p>Your Gaming Top-Up Destination.<br>Free Fire Diamonds & Membership Packages.</p>
+<button onclick="document.getElementById('diamonds').scrollIntoView({behavior:'smooth'})">Explore Packages</button>
+<p id="userInfo" class="status" style="margin-top:16px">Login করে অর্ডার করতে পারবে।</p>
+</div>
 
-    match /orders/{orderId} {
-      allow create: if signedIn()
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.status == "Pending"
-        && request.resource.data.price is number
-        && request.resource.data.price >= 150
-        && request.resource.data.uid is string
-        && request.resource.data.transactionId is string;
+<section id="diamonds">
+<div class="heading"><h2>💎 DIAMOND PACKAGES</h2><p>তোমার পছন্দের প্যাকেজ নির্বাচন করো</p></div>
+<div class="grid" id="diamondGrid"></div>
+</section>
 
-      allow read: if signedIn()
-        && (resource.data.userId == request.auth.uid || isAdmin());
+<section id="membership">
+<div class="heading"><h2>👑 MEMBERSHIP</h2><p>Weekly অথবা Monthly নির্বাচন করো</p></div>
+<div class="grid" id="membershipGrid"></div>
+</section>
 
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
-    }
-  }
+<section id="order">
+<div class="heading"><h2>PLACE YOUR ORDER</h2><p>অর্ডার করতে Google দিয়ে লগইন করো</p></div>
+<div class="panel">
+<form id="orderForm">
+<label>Free Fire Player UID</label>
+<input id="uid" inputmode="numeric" placeholder="Free Fire UID" required>
+<label>Player Name (Optional)</label>
+<input id="player" placeholder="Player Name">
+<label>Selected Package</label>
+<input id="packageName" placeholder="প্যাকেজ নির্বাচন করো" readonly required>
+<label>Package Price (BDT)</label>
+<input id="packagePrice" placeholder="প্যাকেজের দাম" readonly required>
+<label>Payment Method</label>
+<select id="paymentMethod" required>
+<option value="">পেমেন্ট পদ্ধতি নির্বাচন করো</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+</select>
+<div class="notice" id="paymentInfo">পেমেন্ট পদ্ধতি নির্বাচন করলে নম্বর দেখানো হবে।</div>
+<label>Sender Number</label>
+<input id="senderNumber" type="tel" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছ" required>
+<label>Transaction ID</label>
+<input id="transactionId" placeholder="Transaction ID" required>
+<label>শেষ ৪ ডিজিট</label>
+<input id="lastFour" inputmode="numeric" maxlength="4" placeholder="শেষ ৪ ডিজিট" required>
+<button type="submit" id="submitOrder" style="width:100%">Submit Order</button>
+</form>
+<div class="notice">কখনো bKash/Nagad PIN, OTP বা পাসওয়ার্ড দেবে না। পেমেন্ট Admin ম্যানুয়ালি যাচাই করবে।</div>
+<p id="orderMessage" class="status"></p>
+</div>
+</section>
+
+<section id="history">
+<div class="heading"><h2>📦 MY ORDERS</h2><p>তোমার অর্ডারের অবস্থা</p></div>
+<div class="panel"><div id="myOrders">Google দিয়ে লগইন করো।</div></div>
+</section>
+
+<section id="adminSection" class="hidden">
+<div class="heading"><h2>🛠 ADMIN DASHBOARD</h2></div>
+<div class="panel"><div id="allOrders">অর্ডার লোড হচ্ছে...</div></div>
+</section>
+
+<footer>
+<h3>PRIME TOP UP</h3>
+<p>Gaming Top-Up Service</p>
+<p>© 2026 PRIME TOP UP. All Rights Reserved.</p>
+</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+ getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,query,where,getDocs,doc,updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDWIxOycWPfGrcZWx-vgxOVfSvXomaM9dA",
+ authDomain:"prime-top-up-a1077.firebaseapp.com",
+ projectId:"prime-top-up-a1077",
+ storageBucket:"prime-top-up-a1077.firebasestorage.app",
+ messagingSenderId:"601216358826",
+ appId:"1:601216358826:web:cb3886b4e9af9066bc73d3",
+ measurementId:"G-JMH9S5YFF3"
+};
+
+/* Setup these values before accepting orders */
+const ADMIN_UID="PASTE_ADMIN_UID_HERE";
+
+const PAYMENT_NUMBERS={
+ bKash:"YOUR_BKASH_NUMBER",
+ Nagad:"YOUR_NAGAD_NUMBER"
+};
+
+/* Set actual package prices here */
+const diamonds=[
+ {name:"25 Diamonds",price:0},
+ {name:"50 Diamonds",price:0},
+ {name:"115 Diamonds",price:0},
+ {name:"240 Diamonds",price:0},
+ {name:"355 Diamonds",price:0},
+ {name:"610 Diamonds",price:0},
+ {name:"1240 Diamonds",price:0},
+ {name:"2530 Diamonds",price:0}
+];
+
+const memberships=[
+ {name:"Weekly Membership",price:0},
+ {name:"Monthly Membership",price:0}
+];
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+
+let currentUser=null;
+let selectedPackage=null;
+const $=id=>document.getElementById(id);
+const money=n=>"৳"+Number(n).toLocaleString("en-BD");
+
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
+
+function renderPackages(items,target){
+ const grid=$(target);
+ grid.innerHTML="";
+ items.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <h3>💎 ${safeText(item.name)}</h3>
+   <div class="price">${item.price>0?money(item.price):"Price not set"}</div>
+   <button type="button" ${item.price<=0?"disabled":""}>Select Package</button>
+  `;
+  card.querySelector("button").addEventListener("click",()=>{
+   selectedPackage=item;
+   $("packageName").value=item.name;
+   $("packagePrice").value=money(item.price);
+   $("order").scrollIntoView({behavior:"smooth"});
+  });
+  grid.appendChild(card);
+ });
+}
+
+renderPackages(diamonds,"diamondGrid");
+renderPackages(memberships,"membershipGrid");
+
+$("paymentMethod").addEventListener("change",()=>{
+ const method=$("paymentMethod").value;
+ if(!method){
+  $("paymentInfo").textContent="পেমেন্ট পদ্ধতি নির্বাচন করো।";
+  return;
+ }
+ const number=PAYMENT_NUMBERS[method];
+ $("paymentInfo").textContent=number.startsWith("YOUR_")
+  ?"Admin এখনো পেমেন্ট নম্বর সেট করেনি।"
+  :method+" নম্বর: "+number;
+});
+
+$("loginBtn").addEventListener("click",async()=>{
+ try{await signInWithPopup(auth,provider);}
+ catch(error){alert("Google Login হয়নি: "+error.message);}
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ try{await signOut(auth);}
+ catch(error){alert(error.message);}
+});
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("loginBtn").classList.toggle("hidden",!!user);
+ $("logoutBtn").classList.toggle("hidden",!user);
+ $("userInfo").textContent=user
+  ?"Logged in: "+user.displayName+" ("+user.email+")"
+  :"Login করে অর্ডার করতে পারবে।";
+
+ const admin=!!user&&ADMIN_UID!=="PASTE_ADMIN_UID_HERE"&&user.uid===ADMIN_UID;
+ $("adminSection").classList.toggle("hidden",!admin);
+
+ if(user){
+  await loadMyOrders();
+  if(admin)await loadAllOrders();
+ }else{
+  $("myOrders").textContent="Google দিয়ে লগইন করো।";
+ }
+});
+
+$("orderForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser){
+  alert("প্রথমে Google দিয়ে Login করো।");
+  return;
+ }
+ if(!selectedPackage||selectedPackage.price<150){
+  alert("প্যাকেজ নির্বাচন করো। ন্যূনতম মূল্য ১৫০ টাকা।");
+  return;
+ }
+
+ const uid=$("uid").value.trim();
+ const senderNumber=$("senderNumber").value.trim();
+ const transactionId=$("transactionId").value.trim();
+ const lastFour=$("lastFour").value.trim();
+ const method=$("paymentMethod").value;
+
+ if(!/^[0-9]{5,20}$/.test(uid)){
+  alert("সঠিক Free Fire UID দাও।");return;
+ }
+ if(!method||PAYMENT_NUMBERS[method].startsWith("YOUR_")){
+  alert("Admin-এর পেমেন্ট নম্বর সেট করা হয়নি।");return;
+ }
+ if(!/^[0-9+\-\s]{8,20}$/.test(senderNumber)){
+  alert("সঠিক Sender Number দাও।");return;
+ }
+ if(transactionId.length<5||transactionId.length>60){
+  alert("সঠিক Transaction ID দাও।");return;
+ }
+ if(!/^[0-9]{4}$/.test(lastFour)){
+  alert("শেষ ৪ ডিজিট দাও।");return;
+ }
+
+ $("submitOrder").disabled=true;
+ $("orderMessage").textContent="অর্ডার জমা হচ্ছে...";
+
+ try{
+  await addDoc(collection(db,"orders"),{
+   userId:currentUser.uid,
+   customerName:currentUser.displayName||"",
+   customerEmail:currentUser.email||"",
+   uid,
+   playerName:$("player").value.trim(),
+   packageName:selectedPackage.name,
+   price:selectedPackage.price,
+   paymentMethod:method,
+   senderNumber,
+   transactionId,
+   senderLastFour:lastFour,
+   status:"Pending",
+   createdAt:serverTimestamp()
+  });
+
+  $("orderMessage").textContent="অর্ডার জমা হয়েছে। Admin যাচাই করবে।";
+  $("orderForm").reset();
+  selectedPackage=null;
+  $("packageName").value="";
+  $("packagePrice").value="";
+  $("paymentInfo").textContent="পেমেন্ট পদ্ধতি নির্বাচন করো।";
+  await loadMyOrders();
+ }catch(error){
+  $("orderMessage").textContent="অর্ডার জমা হয়নি: "+error.message;
+ }finally{
+  $("submitOrder").disabled=false;
+ }
+});
+
+async function loadMyOrders(){
+ if(!currentUser)return;
+ $("myOrders").textContent="অর্ডার লোড হচ্ছে...";
+ try{
+  const q=query(collection(db,"orders"),where("userId","==",currentUser.uid));
+  const snapshot=await getDocs(q);
+  if(snapshot.empty){
+   $("myOrders").textContent="এখনো কোনো অর্ডার করোনি।";
+   return;
+  }
+  const orders=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("myOrders").innerHTML=orders.map(o=>`
+   <div class="order">
+    <b>${safeText(o.packageName)}</b>
+    <p>Order ID: ${safeText(o.id)}</p>
+    <p>UID: ${safeText(o.uid)} | Price: ${money(o.price)}</p>
+    <p>Payment: ${safeText(o.paymentMethod)}</p>
+    <p>Status: <strong>${safeText(o.status)}</strong></p>
+   </div>
+  `).join("");
+ }catch(error){
+  $("myOrders").textContent="অর্ডার লোড হয়নি: "+error.message;
+ }
+}
+
+async function loadAllOrders(){
+ if(!currentUser||currentUser.uid!==ADMIN_UID)return;
+ $("allOrders").textContent="অর্ডার লোড হচ্ছে...";
+ try{
+  const snapshot=await getDocs(collection(db,"orders"));
+  if(snapshot.empty){
+   $("allOrders").textContent="এখনো কোনো অর্ডার নেই।";return;
+  }
+  const orders=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("allOrders").innerHTML="";
+
+  orders.forEach(o=>{
+   const card=document.createElement("div");
+   card.className="order";
+   card.innerHTML=`
+    <b>${safeText(o.packageName)} — ${money(o.price)}</b>
+    <p>Order ID: ${safeText(o.id)}</p>
+    <p>Customer: ${safeText(o.customerName)} (${safeText(o.customerEmail)})</p>
+    <p>UID: ${safeText(o.uid)} | Player: ${safeText(o.playerName)}</p>
+    <p>Payment: ${safeText(o.paymentMethod)} | Sender: ${safeText(o.senderNumber)}</p>
+    <p>Transaction ID: ${safeText(o.transactionId)} | Last 4: ${safeText(o.senderLastFour)}</p>
+    <p>Status: <strong>${safeText(o.status)}</strong></p>
+    <select aria-label="Order status">
+     <option>Pending</option>
+     <option>Approved</option>
+     <option>Rejected</option>
+     <option>Completed</option>
+    </select>
+    <button type="button">Update Status</button>
+   `;
+   const select=card.querySelector("select");
+   select.value=["Pending","Approved","Rejected","Completed"].includes(o.status)?o.status:"Pending";
+   card.querySelector("button").addEventListener("click",async()=>{
+    try{
+     await updateDoc(doc(db,"orders",o.id),{status:select.value});
+     alert("Order status updated.");
+     await loadAllOrders();
+    }catch(error){alert("Update failed: "+error.message);}
+   });
+   $("allOrders").appendChild(card);
+  });
+ }catch(error){
+  $("allOrders").textContent="Admin orders লোড হয়নি: "+error.message;
+ }
+}
+</script>
+</body>
+</html>
