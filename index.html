@@ -1,218 +1,31 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>PRIME TOP UP | Free Fire Diamond</title>
-<meta name="description" content="PRIME TOP UP - Free Fire Diamonds, Membership and gaming top-up services.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- font-family:Arial,sans-serif;
- background:#080d1b;color:white;
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.uid == "ADMIN_UID_HERE";
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "Pending"
+        && request.resource.data.price is number
+        && request.resource.data.price >= 150
+        && request.resource.data.uid is string
+        && request.resource.data.transactionId is string;
+
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
 }
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:18px 6%;
- background:#101a30;
- position:sticky;top:0;z-index:10;
- border-bottom:1px solid #243552;
-}
-.logo{font-size:22px;font-weight:bold;color:#36d9ff}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
-button{
- border:0;border-radius:9px;padding:12px 17px;
- background:#16b9e8;color:#06111d;
- font-weight:bold;cursor:pointer;
-}
-.hero{
- text-align:center;padding:75px 20px 65px;
- background:linear-gradient(140deg,#142b51,#080d1b);
-}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero h1 span{color:#35d8ff}
-.hero p{color:#b9c9df;line-height:1.7;margin-bottom:24px}
-section{padding:40px 6%}
-.heading{text-align:center;margin-bottom:28px}
-.heading h2{font-size:27px;color:#38d7ff}
-.heading p{color:#a8b6cb;margin-top:9px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:15px;
-}
-.card{
- background:#111e34;border:1px solid #293d5d;
- border-radius:13px;padding:20px 12px;
- text-align:center;
-}
-.card h3{margin-bottom:12px}
-.price{font-size:19px;color:#39d9ff;font-weight:bold;margin:12px}
-.card button{width:100%}
-.notice{
- background:#14233a;border-radius:12px;
- padding:17px;margin-top:18px;color:#bdcde0;
- line-height:1.7;
-}
-#order{max-width:550px;margin:auto}
-input{
- width:100%;padding:14px;margin:9px 0;
- border-radius:8px;border:1px solid #344b6b;
- background:#0b1528;color:white;font-size:15px;
-}
-select{
- width:100%;padding:14px;margin:9px 0;
- border-radius:8px;background:#0b1528;color:white;
-}
-footer{
- text-align:center;padding:30px;
- background:#101a30;color:#aebdd1;
-}
-@media(max-width:600px){
- .hero h1{font-size:30px}
- nav a{margin-left:7px;font-size:11px}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo">PRIME TOP UP</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#diamonds">Diamonds</a>
-  <a href="#membership">Membership</a>
-  <a href="#order">Order</a>
- </nav>
-</header>
-
-<div class="hero" id="home">
- <h1>WELCOME TO <span>PRIME TOP UP</span></h1>
- <p>Your Gaming Top-Up Destination.<br>
- Free Fire Diamonds & Membership Packages.</p>
- <button onclick="document.getElementById('diamonds').scrollIntoView({behavior:'smooth'})">
-  Explore Packages
- </button>
-</div>
-
-<section id="diamonds">
- <div class="heading">
-  <h2>💎 DIAMOND PACKAGES</h2>
-  <p>Select your desired diamond package</p>
- </div>
- <div class="grid" id="diamondGrid"></div>
-</section>
-
-<section id="membership">
- <div class="heading">
-  <h2>👑 MEMBERSHIP</h2>
-  <p>Choose your membership package</p>
- </div>
- <div class="grid" id="membershipGrid"></div>
-</section>
-
-<section id="order">
- <div class="heading">
-  <h2>PLACE YOUR ORDER</h2>
-  <p>Enter your Free Fire account details</p>
- </div>
- <div class="card">
-  <form id="orderForm">
-   <input id="uid" type="text" placeholder="Free Fire Player UID" required>
-   <input id="player" type="text" placeholder="Player Name (Optional)">
-   <input id="package" type="text" placeholder="Selected Package" readonly required>
-   <input id="price" type="text" placeholder="Package Price" readonly required>
-   <button type="submit" style="width:100%">Continue Order</button>
-  </form>
-  <div class="notice">
-   Note: This is the initial order interface.
-   Orders are not yet connected to Firebase or payment processing.
-  </div>
- </div>
-</section>
-
-<section>
- <div class="heading">
-  <h2>GOOGLE LOGIN</h2>
-  <p>Customer account login will be connected in the next step.</p>
-  <button onclick="alert('Google Authentication will be connected in the next setup step.')">
-   Sign in with Google
-  </button>
- </div>
-</section>
-
-<footer>
- <h3>PRIME TOP UP</h3>
- <p>Gaming Top-Up Service</p>
- <p>© 2026 PRIME TOP UP. All Rights Reserved.</p>
-</footer>
-
-<script>
-const diamonds=[
- ["25 Diamonds","25"],
- ["50 Diamonds","50"],
- ["115 Diamonds","115"],
- ["240 Diamonds","240"],
- ["355 Diamonds","355"],
- ["610 Diamonds","610"],
- ["1240 Diamonds","1240"],
- ["2530 Diamonds","2530"]
-];
-
-const memberships=[
- ["Weekly Membership","Weekly"],
- ["Monthly Membership","Monthly"]
-];
-
-function renderPackages(items,id){
- const grid=document.getElementById(id);
- items.forEach(item=>{
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <h3>💎 ${item[0]}</h3>
-   <div class="price">Price: Set by Admin</div>
-   <button type="button">Select Package</button>
-  `;
-  card.querySelector("button").onclick=()=>{
-   document.getElementById("package").value=item[0];
-   document.getElementById("price").value="Price not configured";
-   document.getElementById("order").scrollIntoView({behavior:"smooth"});
-  };
-  grid.appendChild(card);
- });
-}
-renderPackages(diamonds,"diamondGrid");
-renderPackages(memberships,"membershipGrid");
-
-document.getElementById("orderForm").addEventListener("submit",function(e){
- e.preventDefault();
- alert("Order interface is ready. Firebase order submission will be connected in the next step.");
-});
-</script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDWIxOycWPfGrcZWx-vgxOVfSvXomaM9dA",
-    authDomain: "prime-top-up-a1077.firebaseapp.com",
-    projectId: "prime-top-up-a1077",
-    storageBucket: "prime-top-up-a1077.firebasestorage.app",
-    messagingSenderId: "601216358826",
-    appId: "1:601216358826:web:cb3886b4e9af9066bc73d3",
-    measurementId: "G-JMH9S5YFF3"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script></body>
-</html>
