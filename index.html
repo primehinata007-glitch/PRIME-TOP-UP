@@ -1,262 +1,915 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <title>PRIME TOP UP — Free Fire Top Up</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRIME TOPUP - Instant Free Fire Diamond Top Up BD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    :root{--bg:#080d1b;--panel:#111a2e;--panel2:#16223b;--line:#263653;--gold:#ffc857;--gold2:#ffdf8b;--text:#f5f7fb;--muted:#aab6ca;--green:#42d392;--red:#ff6b75}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#26385d 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-    button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 16px}
-    header{position:sticky;top:0;z-index:5;background:#080d1beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.6px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#ff9f43);color:#101827;display:grid;place-items:center;font-size:21px;font-weight:1000}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-    .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:linear-gradient(135deg,var(--gold),#ffad42);color:#172033}.btn.secondary{background:#1a2944;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
-    .hero{padding:42px 0 28px;display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:10px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:620px;line-height:1.7}.hero-card{background:linear-gradient(145deg,#1a2b4b,#10182a);border:1px solid #334766;border-radius:22px;padding:24px;box-shadow:0 18px 55px #0005}.hero-card .big{font-size:40px;font-weight:1000;color:var(--gold)}.hero-card p{margin:4px 0}
-    .notice{border:1px solid #70572a;background:#382b17;color:#ffe2a1;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;margin:12px 0 22px}
-    .section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section h2{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.package{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;transition:.2s}.package:hover{border-color:#9b7a3b;transform:translateY(-2px)}.package .diamonds{font-size:22px;font-weight:900}.package .price{font-size:18px;color:var(--gold);font-weight:900;margin:8px 0}.package .hint{font-size:12px;color:var(--muted);min-height:18px}.package button{width:100%;margin-top:12px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.panel h3{margin:0 0 12px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1324;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.6}.status{padding:10px 12px;border-radius:10px;background:#14243c;color:#c9d7ed;font-size:13px;margin:10px 0}.status.error{background:#3b1d28;color:#ffc2c7}.status.ok{background:#123629;color:#a9f4cf}
-    .account{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.account .who{font-size:13px;color:var(--muted)}.hidden{display:none!important}
-    .order{padding:13px 0;border-bottom:1px solid var(--line)}.order:last-child{border:0}.order-top{display:flex;justify-content:space-between;gap:8px}.pill{font-size:11px;padding:4px 8px;border-radius:30px;background:#263653;color:#d9e5f7}.pill.pending{background:#4a3718;color:#ffe1a1}.pill.approved{background:#16452f;color:#a7f3c7}.pill.rejected{background:#4a2029;color:#ffc0c6}
-    footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--muted);font-size:12px;line-height:1.7}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:30px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
-    @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.nav{height:62px}.brand{font-size:14px}.btn{padding:10px 12px}}
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Poppins', 'Hind Siliguri', sans-serif; background-color: #f3f4f6; color: #1f2937; }
+    .brand-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%); }
+    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .pkg-card { transition: all 0.2s ease; cursor: pointer; }
+    .pkg-card:hover { transform: translateY(-2px); border-color: #f59e0b; }
+    .pkg-selected { border: 2px solid #f59e0b !important; background-color: #fffbeb !important; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+    .pay-selected { border: 2px solid #f59e0b !important; background-color: #fffbeb !important; }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   </style>
 </head>
-<body>
-<header><div class="wrap nav">
-  <div class="brand"><div class="logo">P</div><div>PRIME TOP UP<small>FAST • SIMPLE • TRUSTED</small></div></div>
-  <div class="account"><span id="userLabel" class="who">লগইন করা হয়নি</span><button id="loginBtn" class="btn">Google Login</button><button id="logoutBtn" class="btn secondary hidden">Logout</button></div>
-</div></header>
-<main class="wrap">
-  <section class="hero">
-    <div><div class="eyebrow">BANGLADESH SERVER</div><h1>Power up your<br><span>Free Fire</span> game.</h1><p>PRIME TOP UP-এ Diamond Package, Weekly/Monthly Membership এবং UniPin Voucher-এর তথ্য এক জায়গায় দেখুন। অর্ডার করার আগে প্যাকেজ ও মূল্য যাচাই করুন।</p><a href="#packages"><button class="btn">প্যাকেজ দেখুন ↓</button></a></div>
-    <div class="hero-card"><div class="eyebrow">PRIME SERVICE</div><div class="big">TOP UP</div><p>Free Fire Bangladesh Server</p><p class="small muted">আপনার Player UID সঠিকভাবে লিখুন। ভুল UID দিলে অর্ডার সম্পন্ন করা সম্ভব নাও হতে পারে।</p></div>
-  </section>
-  <div class="notice"><b>গুরুত্বপূর্ণ:</b> সাইটটি এখন সেটআপ/পরীক্ষামূলক অবস্থায়। লাইভ অর্ডার ও টাকা গ্রহণ বন্ধ আছে। অভিভাবক/প্রাপ্তবয়স্ক দায়িত্বশীল ব্যক্তির সহায়তায় বৈধ মার্চেন্ট পেমেন্ট ব্যবস্থা ও নিরাপত্তা নিয়ম যাচাই না করা পর্যন্ত কাউকে টাকা পাঠাবেন না। কখনো PIN বা OTP দেবেন না।</div>
+<body class="pb-20 md:pb-0">
 
-  <section id="packages" class="section">
-    <div class="section-head"><div><h2>💎 Diamond Packages</h2><div class="sub">Free Fire Bangladesh Server</div></div></div>
-    <div id="diamondGrid" class="grid"></div>
-  </section>
-  <section class="section">
-    <div class="section-head"><div><h2>👑 Membership</h2><div class="sub">Weekly এবং Monthly Membership</div></div></div>
-    <div id="membershipGrid" class="grid"></div>
-  </section>
-  <section class="section">
-    <div class="section-head"><div><h2>🎟️ UniPin Voucher</h2><div class="sub">ভাউচার টপ-আপ তথ্য</div></div></div>
-    <div class="panel"><p class="muted">UniPin Voucher-এর প্যাকেজ ও মূল্য এখনো যোগ করা হয়নি। মূল্য নির্ধারণের পর এখানে দেখানো যাবে।</p></div>
-  </section>
+  <!-- Top Notice Bar -->
+  <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold py-1.5 px-3 text-center">
+    <i class="fa-solid fa-bolt mr-1"></i> PRIME TOPUP-এ স্বাগতম! মাত্র ১-৫ মিনিটের মধ্যে ইনস্ট্যান্ট ডায়মন্ড ডেলিভারি।
+  </div>
 
-  <section id="orderSection" class="section hidden">
-    <div class="section-head"><div><h2>🧾 অর্ডার তথ্য</h2><div class="sub">নির্বাচিত প্যাকেজের তথ্য পূরণ করুন</div></div></div>
-    <div class="two">
-      <div class="panel">
-        <h3 id="selectedTitle">প্যাকেজ নির্বাচন করুন</h3>
-        <div class="status" id="selectedPrice">মূল্য: —</div>
-        <form id="orderForm">
-          <div class="field"><label for="playerUid">Free Fire Player UID</label><input id="playerUid" inputmode="numeric" maxlength="20" placeholder="আপনার Player UID" required></div>
-          <div class="field"><label for="playerName">Player Name (ঐচ্ছিক)</label><input id="playerName" maxlength="40" placeholder="গেমের নাম"></div>
-          <div class="field"><label for="payMethod">Payment Method</label><select id="payMethod" required><option value="">নির্বাচন করুন</option><option>bKash</option><option>Nagad</option></select></div>
-          <div class="field"><label for="senderNumber">Sender Number</label><input id="senderNumber" inputmode="tel" maxlength="15" placeholder="যে নম্বর থেকে পেমেন্ট হয়েছে"></div>
-          <div class="field"><label for="trxId">Transaction ID</label><input id="trxId" maxlength="40" placeholder="TrxID"></div>
-          <div class="field"><label for="last4">Sender Number-এর শেষ ৪ ডিজিট</label><input id="last4" inputmode="numeric" maxlength="4" placeholder="শেষ ৪ ডিজিট"></div>
-          <button class="btn" id="submitOrder" type="submit" disabled>অর্ডার সাবমিট (বন্ধ)</button>
-          <div id="orderMsg" class="status">লাইভ অর্ডার বর্তমানে বন্ধ আছে।</div>
-        </form>
+  <!-- Header -->
+  <header class="brand-gradient text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" onclick="showHome()" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-extrabold text-xl shadow">
+          <i class="fa-solid fa-gem"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-wide leading-none text-amber-400">PRIME TOPUP</h1>
+          <p class="text-[10px] text-slate-300 tracking-wider uppercase mt-0.5">Trusted Gaming Shop</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Admin Panel Button (Visible only to Admin) -->
+        <button id="adminBtn" onclick="openAdminModal()" class="hidden bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin</span>
+        </button>
+
+        <!-- Wallet Pill -->
+        <div id="walletBox" onclick="openAddMoneyModal()" class="hidden cursor-pointer bg-slate-800/90 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg flex items-center gap-2 transition">
+          <i class="fa-solid fa-wallet text-amber-400 text-sm"></i>
+          <span id="userBalance" class="font-bold text-sm text-white">৳0</span>
+          <span class="bg-amber-500 text-slate-950 text-xs font-bold px-1.5 py-0.5 rounded">+</span>
+        </div>
+
+        <!-- My Orders Button -->
+        <button id="ordersBtn" onclick="openOrdersModal()" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-slate-700 transition">
+          <i class="fa-solid fa-clock-rotate-left sm:mr-1"></i>
+          <span class="hidden sm:inline">Orders</span>
+        </button>
+
+        <!-- Auth Button -->
+        <button id="loginBtn" onclick="handleGoogleLogin()" class="gold-gradient hover:opacity-95 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow flex items-center gap-2 transition">
+          <i class="fa-brands fa-google"></i>
+          <span>Login</span>
+        </button>
+
+        <div id="userProfileMenu" class="hidden flex items-center gap-2">
+          <img id="userAvatar" src="" alt="User" class="w-8 h-8 rounded-full border-2 border-amber-400 object-cover" />
+          <button onclick="handleLogout()" title="Logout" class="text-slate-300 hover:text-rose-400 text-sm p-1.5">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
       </div>
-      <div class="panel"><h3>পেমেন্ট তথ্য</h3><p class="muted small">লাইভ পেমেন্ট চালু করা হয়নি। এখানে কোনো ব্যক্তিগত নম্বরে টাকা পাঠাবেন না। মার্চেন্ট পেমেন্ট অ্যাকাউন্ট ও প্রাপ্তবয়স্ক পরিচালকের অনুমোদন ছাড়া এই অংশ ব্যবহার করবেন না।</p><div class="status">bKash: এখনো সেট করা হয়নি</div><div class="status">Nagad: এখনো সেট করা হয়নি</div><p class="small muted">এই ফর্ম কখনো PIN, OTP বা পাসওয়ার্ড চাইবে না।</p></div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto px-4 pt-5">
+    <div class="brand-gradient rounded-2xl p-5 sm:p-8 text-white relative overflow-hidden shadow-md border border-slate-700">
+      <div class="relative z-10 max-w-xl">
+        <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+          24/7 Automated & Fast Service
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Free Fire Diamond Top-Up করুন <span class="text-amber-400">PRIME TOPUP</span>-এ
+        </h2>
+        <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
+          শুধুমাত্র Player UID দিয়ে বাংলাদেশের সবচেয়ে নির্ভরযোগ্য ও দ্রুততম ডায়মন্ড টপ-আপ সেবা। বিকাশ ও নগদের মাধ্যমে নিরাপদ পেমেন্ট।
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button onclick="openAddMoneyModal()" class="gold-gradient text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow hover:opacity-95 transition">
+            <i class="fa-solid fa-plus-circle mr-1.5"></i>Add Money
+          </button>
+          <a href="https://www.facebook.com/share/1F9pKVXhH5/" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+            <i class="fa-brands fa-facebook"></i> Facebook Page
+          </a>
+        </div>
+      </div>
+      <i class="fa-solid fa-gem text-amber-400/10 text-[140px] sm:text-[180px] absolute -right-4 -bottom-6 rotate-12 pointer-events-none"></i>
     </div>
   </section>
 
-  <section id="historySection" class="section hidden"><div class="section-head"><div><h2>📦 আমার অর্ডার</h2><div class="sub">আপনার অর্ডারের বর্তমান অবস্থা</div></div><button class="btn secondary" id="refreshHistory">Refresh</button></div><div class="panel" id="historyList">লোড হচ্ছে…</div></section>
-  <section id="adminSection" class="section hidden"><div class="section-head"><div><h2>🛠️ Admin Dashboard</h2><div class="sub">অর্ডার যাচাই ও স্ট্যাটাস আপডেট</div></div><button class="btn secondary" id="refreshAdmin">Refresh</button></div><div class="panel"><div id="adminList">লোড হচ্ছে…</div></div></section>
-</main>
-<footer><div class="wrap">© <span id="year"></span> PRIME TOP UP. All rights reserved.<br>এটি Free Fire-এর অফিসিয়াল ওয়েবসাইট নয়। Garena/Free Fire-এর সঙ্গে কোনো আনুষ্ঠানিক সম্পর্ক দাবি করা হচ্ছে না।</div></footer>
+  <!-- Main Top-Up Form -->
+  <main class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left Column: Steps 1 & 2 -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      <!-- Step 1: Player UID -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-7 h-7 rounded-full gold-gradient text-slate-950 font-extrabold text-sm flex items-center justify-center">1</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-800">Account Info (Player UID দিন)</h3>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Free Fire Player UID (BD Server)</label>
+          <input id="playerUidInput" type="number" placeholder="উদাহরণ: 1234567890" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-sm font-medium" />
+          <p class="text-[11px] text-slate-500 mt-1.5"><i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>সঠিক Player UID দিন। ভুল UID দিলে কর্তৃপক্ষ দায়ী থাকবে না।</p>
+        </div>
+      </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, query, where, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+      <!-- Step 2: Select Recharge Package -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full gold-gradient text-slate-950 font-extrabold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-bold text-base sm:text-lg text-slate-800">Select Recharge (প্যাকেজ বাছাই করুন)</h3>
+          </div>
+        </div>
 
-  // Firebase Console > Project settings > Your apps > Config
-  const firebaseConfig = {
-    apiKey: "AIzaSyDWIxOycWPfGrcZWx-vgxOVfSvXomaM9dA",
-    authDomain: "prime-top-up-a1077.firebaseapp.com",
-    projectId: "prime-top-up-a1077",
-    storageBucket: "prime-top-up-a1077.firebasestorage.app",
-    messagingSenderId: "601216358826",
-    appId: "1:601216358826:web:cb3886b4e9af9066bc73d3",
-    measurementId: "G-JMH9S5YFF3"
-  };
+        <!-- Category Tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-4">
+          <button onclick="filterCategory('diamond')" id="tab-diamond" class="cat-tab bg-slate-900 text-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap">TopUp [BD]</button>
+          <button onclick="filterCategory('membership')" id="tab-membership" class="cat-tab bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap">Weekly / Monthly</button>
+          <button onclick="filterCategory('levelup')" id="tab-levelup" class="cat-tab bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap">Level Up Pass</button>
+        </div>
 
-  // SETUP: নিজের Firebase Authentication UID বসাতে হবে; এখন placeholder।
-  const ADMIN_UID = "PASTE_ADMIN_UID_HERE";
+        <!-- Packages Grid -->
+        <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
 
-  // নিরাপত্তার জন্য লাইভ অর্ডার বন্ধ। প্রাপ্তবয়স্ক/মার্চেন্ট সেটআপ ও Firestore Rules যাচাই না করে true করবেন না।
-  const LIVE_ORDERS_ENABLED = false;
+    <!-- Right Column: Step 3 Payment & Checkout -->
+    <div class="space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 sticky top-20">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-7 h-7 rounded-full gold-gradient text-slate-950 font-extrabold text-sm flex items-center justify-center">3</span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-800">Payment Method</h3>
+        </div>
 
-  // দাম 0 রাখা হয়েছে কারণ তোমার নির্ধারিত/অনুমোদিত দাম এখনো জানা নেই।
-  // দাম ঠিক হলে এখানে প্রতিটি price পরিবর্তন করতে হবে (টাকায়)।
-  const diamondPackages = [
-    {id:"d25", name:"25 Diamonds", price:0},
-    {id:"d50", name:"50 Diamonds", price:0},
-    {id:"d115", name:"115 Diamonds", price:0},
-    {id:"d240", name:"240 Diamonds", price:0},
-    {id:"d355", name:"355 Diamonds", price:0},
-    {id:"d480", name:"480 Diamonds", price:0},
-    {id:"d610", name:"610 Diamonds", price:0},
-    {id:"d850", name:"850 Diamonds", price:0}
-  ];
-  const memberships = [
-    {id:"weekly", name:"Weekly Membership", price:0},
-    {id:"monthly", name:"Monthly Membership", price:0}
-  ];
+        <!-- Payment Options -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div id="pay-wallet" onclick="selectPaymentMethod('wallet')" class="pay-selected border border-slate-200 rounded-xl p-3 cursor-pointer text-center transition">
+            <i class="fa-solid fa-wallet text-amber-500 text-xl mb-1"></i>
+            <p class="text-xs font-bold text-slate-800">PRIME Wallet</p>
+            <p id="checkoutWalletBal" class="text-[11px] text-slate-500 mt-0.5">Balance: ৳0</p>
+          </div>
+          <div id="pay-instant" onclick="selectPaymentMethod('instant')" class="border border-slate-200 rounded-xl p-3 cursor-pointer text-center transition">
+            <i class="fa-solid fa-mobile-screen-button text-pink-600 text-xl mb-1"></i>
+            <p class="text-xs font-bold text-slate-800">bKash / Nagad</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Manual Pay</p>
+          </div>
+        </div>
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({prompt:"select_account"});
+        <!-- Direct bKash/Nagad Box (Visible when instant selected) -->
+        <div id="directPayBox" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4 space-y-3">
+          <div class="flex gap-2">
+            <button type="button" onclick="setDirectGateway('bKash')" id="gw-bkash" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-pink-600 text-white">bKash</button>
+            <button type="button" onclick="setDirectGateway('Nagad')" id="gw-nagad" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700">Nagad</button>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] text-slate-500">Personal Number (Send Money):</p>
+              <p class="text-sm font-extrabold text-slate-900 tracking-wide">01812089918</p>
+            </div>
+            <button type="button" onclick="copyNumber('01812089918', this)" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
+              কপি করুন
+            </button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Transaction ID (TrxID) দিন:</label>
+            <input id="directTrxId" type="text" placeholder="যেমন: 9H7G6F5D4S" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs uppercase focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
 
-  const $ = id => document.getElementById(id);
-  let currentUser = null;
-  let selectedPackage = null;
+        <!-- Order Summary -->
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2 mb-4 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Selected Package:</span>
+            <span id="summaryPkg" class="font-bold text-slate-800">কোনো প্যাকেজ সিলেক্ট করা হয়নি</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Player UID:</span>
+            <span id="summaryUid" class="font-bold text-slate-800">-</span>
+          </div>
+          <div class="border-t border-slate-200 pt-2 flex justify-between text-sm">
+            <span class="font-bold text-slate-700">Total Payable:</span>
+            <span id="summaryPrice" class="font-extrabold text-amber-600">৳0</span>
+          </div>
+        </div>
 
-  $("year").textContent = new Date().getFullYear();
+        <button onclick="placeOrder()" id="buyNowBtn" class="w-full gold-gradient hover:opacity-95 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Buy Now</span>
+        </button>
+      </div>
+    </div>
+  </main>
 
-  function money(price){ return price > 0 ? "৳ " + Number(price).toLocaleString("en-BD") : "দাম নির্ধারিত হয়নি"; }
-  function makePackageCard(item, type){
-    const card = document.createElement("article");
-    card.className = "package";
-    const title = document.createElement("div"); title.className = "diamonds"; title.textContent = item.name;
-    const price = document.createElement("div"); price.className = "price"; price.textContent = money(item.price);
-    const hint = document.createElement("div"); hint.className = "hint"; hint.textContent = item.price >= 150 ? "অর্ডারের জন্য প্রস্তুত" : "মূল্য যোগ করা বাকি";
-    const button = document.createElement("button"); button.className = "btn"; button.textContent = "Select";
-    button.disabled = item.price < 150;
-    button.addEventListener("click", () => choosePackage(item, type));
-    card.append(title, price, hint, button); return card;
-  }
-  diamondPackages.forEach(p => $("diamondGrid").appendChild(makePackageCard(p,"Diamond")));
-  memberships.forEach(p => $("membershipGrid").appendChild(makePackageCard(p,"Membership")));
+  <!-- Footer -->
+  <footer class="brand-gradient text-slate-300 mt-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 rounded-lg gold-gradient flex items-center justify-center text-slate-950 font-bold">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <h4 class="text-lg font-extrabold text-amber-400">PRIME TOPUP</h4>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          বাংলাদেশের বিশ্বস্ত অনলাইন গেমিং টপ-আপ প্ল্যাটফর্ম। নিরাপদ পেমেন্ট ও দ্রুত ডেলিভারির নিশ্চয়তা।
+        </p>
+      </div>
 
-  function choosePackage(item,type){
-    selectedPackage = {...item,type};
-    $("orderSection").classList.remove("hidden");
-    $("selectedTitle").textContent = item.name;
-    $("selectedPrice").textContent = "মূল্য: " + money(item.price);
-    $("orderSection").scrollIntoView({behavior:"smooth"});
-  }
+      <div>
+        <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Quick Links</h5>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" onclick="openAddMoneyModal()" class="hover:text-amber-400 transition">Add Money to Wallet</a></li>
+          <li><a href="#" onclick="openOrdersModal()" class="hover:text-amber-400 transition">My Order History</a></li>
+          <li><a href="https://www.facebook.com/share/1F9pKVXhH5/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">Contact Support</a></li>
+        </ul>
+      </div>
 
-  $("loginBtn").addEventListener("click", async () => {
-    try { await signInWithRedirect(auth, provider); }
-    catch(e){ alert("Login শুরু করা যায়নি: " + e.message); }
-  });
-  $("logoutBtn").addEventListener("click", async () => {
-    try { await signOut(auth); } catch(e){ alert(e.message); }
-  });
+      <div>
+        <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3">STAY CONNECTED</h5>
+        <p class="text-xs text-slate-300 mb-2">
+          <i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i>হাজি মহসিন রোড, চাঁদপুর চিত্রলেখার মোড়
+        </p>
+        <p class="text-xs text-slate-300 mb-3">
+          <i class="fa-solid fa-phone text-amber-400 mr-1.5"></i>01812089918 (bKash / Nagad)
+        </p>
+        <a href="https://www.facebook.com/share/1F9pKVXhH5/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
+          <i class="fa-brands fa-facebook-f"></i> Follow on Facebook
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      &copy; 2026 PRIME TOPUP (primetopup.com). All Rights Reserved.
+    </div>
+  </footer>
 
-  try { await getRedirectResult(auth); } catch(e) { console.error("Redirect login:",e); }
+  <!-- Floating Facebook Support Button -->
+  <a href="https://www.facebook.com/share/1F9pKVXhH5/" target="_blank" rel="noopener noreferrer" title="Facebook Support" class="fixed bottom-16 md:bottom-6 right-5 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-xl flex items-center justify-center text-xl transition hover:scale-105">
+    <i class="fa-brands fa-facebook-messenger"></i>
+  </a>
 
-  onAuthStateChanged(auth, async user => {
-    currentUser = user;
-    $("loginBtn").classList.toggle("hidden",!!user);
-    $("logoutBtn").classList.toggle("hidden",!user);
-    $("userLabel").textContent = user ? (user.displayName || user.email || "Signed in") : "লগইন করা হয়নি";
-    $("historySection").classList.toggle("hidden",!user);
-    $("orderSection").classList.toggle("hidden",!user || !selectedPackage);
-    $("adminSection").classList.toggle("hidden",!user || user.uid !== ADMIN_UID || ADMIN_UID === "PASTE_ADMIN_UID_HERE");
-    if(user){ await loadHistory(); if(user.uid === ADMIN_UID && ADMIN_UID !== "PASTE_ADMIN_UID_HERE") await loadAdmin(); }
-  });
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 flex justify-around py-2 text-[11px] font-semibold text-slate-600">
+    <button onclick="showHome()" class="flex flex-col items-center text-amber-600">
+      <i class="fa-solid fa-house text-base mb-0.5"></i>
+      <span>Home</span>
+    </button>
+    <button onclick="openAddMoneyModal()" class="flex flex-col items-center hover:text-amber-600">
+      <i class="fa-solid fa-wallet text-base mb-0.5"></i>
+      <span>Add Money</span>
+    </button>
+    <button onclick="openOrdersModal()" class="flex flex-col items-center hover:text-amber-600">
+      <i class="fa-solid fa-receipt text-base mb-0.5"></i>
+      <span>Orders</span>
+    </button>
+    <a href="https://www.facebook.com/share/1F9pKVXhH5/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center hover:text-blue-600">
+      <i class="fa-brands fa-facebook text-base mb-0.5"></i>
+      <span>Support</span>
+    </a>
+  </nav>
 
-  $("orderForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    if(!currentUser){ $("orderMsg").textContent = "আগে Google Login করুন।"; return; }
-    if(!selectedPackage){ $("orderMsg").textContent = "আগে একটি প্যাকেজ নির্বাচন করুন।"; return; }
-    if(!LIVE_ORDERS_ENABLED){ $("orderMsg").textContent = "লাইভ অর্ডার এখন বন্ধ। সাইট সেটআপ সম্পূর্ণ না হওয়া পর্যন্ত অর্ডার জমা হবে না।"; return; }
-    if(selectedPackage.price < 150){ $("orderMsg").textContent = "সর্বনিম্ন অর্ডার ১৫০ টাকা।"; return; }
-    const uid = $("playerUid").value.trim();
-    const method = $("payMethod").value;
-    const sender = $("senderNumber").value.trim();
-    const trx = $("trxId").value.trim();
-    const last4 = $("last4").value.trim();
-    if(!/^[0-9]{5,20}$/.test(uid)){ $("orderMsg").textContent = "সঠিক Player UID লিখুন।"; return; }
-    if(!method || !sender || !trx || !/^[0-9]{4}$/.test(last4)){ $("orderMsg").textContent = "পেমেন্টের প্রয়োজনীয় তথ্য পূরণ করুন। PIN/OTP দেবেন না।"; return; }
-    $("submitOrder").disabled = true;
-    try{
-      await addDoc(collection(db,"orders"),{
-        userId:currentUser.uid, userEmail:currentUser.email || "",
-        playerUid:uid, playerName:$("playerName").value.trim(),
-        packageId:selectedPackage.id, packageName:selectedPackage.name,
-        packageType:selectedPackage.type, amount:Number(selectedPackage.price),
-        paymentMethod:method, senderNumber:sender, transactionId:trx, senderLast4:last4,
-        status:"pending", createdAt:serverTimestamp()
+  <!-- ADD MONEY MODAL -->
+  <div id="addMoneyModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl relative animate-fade-in">
+      <button onclick="closeModal('addMoneyModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">Add Money (ওয়ালেটে টাকা যোগ করুন)</h3>
+      <p class="text-xs text-slate-500 mb-4">নিচের নম্বরে Send Money করে Transaction ID সাবমিট করুন</p>
+
+      <!-- Method Selector -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button type="button" id="modal-bkash" onclick="selectModalMethod('bKash')" class="py-2.5 rounded-xl font-bold text-sm bg-pink-600 text-white shadow">bKash</button>
+        <button type="button" id="modal-nagad" onclick="selectModalMethod('Nagad')" class="py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 border border-slate-300">Nagad</button>
+      </div>
+
+      <!-- Number & Copy -->
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold text-amber-800"><span id="modalMethodLabel">bKash</span> Personal Number (Send Money):</p>
+          <p class="text-lg font-extrabold text-slate-900 tracking-wider">01812089918</p>
+        </div>
+        <button type="button" onclick="copyNumber('01812089918', this)" class="bg-slate-900 hover:bg-slate-800 text-amber-400 text-xs font-bold px-3 py-2 rounded-lg shadow transition">
+          কপি করুন
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">টাকার পরিমাণ (Amount ৳)</label>
+          <input id="depositAmount" type="number" placeholder="যেমন: 500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Transaction ID (TrxID)</label>
+          <input id="depositTrxId" type="text" placeholder="সেন্ড মানি করার পর পাওয়া TrxID দিন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:border-amber-500" />
+        </div>
+        <button onclick="submitAddMoney()" id="submitDepositBtn" class="w-full gold-gradient hover:opacity-95 text-slate-950 font-extrabold py-3 rounded-xl shadow text-sm transition">
+          Submit Add Money
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY ORDERS MODAL -->
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl relative max-h-[85vh] flex flex-col">
+      <button onclick="closeModal('ordersModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-3">My Orders & Deposits</h3>
+      <div id="ordersListContainer" class="overflow-y-auto space-y-3 pr-1 flex-1 text-xs">
+        <p class="text-slate-500 text-center py-6">লোড হচ্ছে...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-2xl relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('adminModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded">ADMIN PANEL</span>
+        <h3 class="text-lg font-extrabold text-slate-900">PRIME TOPUP Management</h3>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex gap-2 border-b border-slate-200 pb-2 mb-4">
+        <button onclick="switchAdminTab('deposits')" id="adTab-deposits" class="bg-slate-900 text-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg">Add Money Requests</button>
+        <button onclick="switchAdminTab('orders')" id="adTab-orders" class="bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg">Diamond Orders</button>
+        <button onclick="switchAdminTab('prices')" id="adTab-prices" class="bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg">Manage Prices</button>
+      </div>
+
+      <div id="adminContent" class="overflow-y-auto flex-1 space-y-3 pr-1 text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 right-4 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 max-w-xs"></div>
+
+  <!-- Firebase SDK & App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection,
+      query, where, onSnapshot, serverTimestamp, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDWIxOycWPfGrcZWx-vgxOVfSvXomaM9dA",
+      authDomain: "prime-top-up-a1077.firebaseapp.com",
+      projectId: "prime-top-up-a1077",
+      storageBucket: "prime-top-up-a1077.firebasestorage.app",
+      messagingSenderId: "601216358826",
+      appId: "1:601216358826:web:cb3886b4e9af9066bc73d3",
+      measurementId: "G-JMH9S5YFF3"
+    };
+
+    const ADMIN_EMAIL = "primehinata007@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const defaultPackages = [
+      { id: "d25", category: "diamond", name: "25 Diamond", price: 24 },
+      { id: "d50", category: "diamond", name: "50 Diamond", price: 42 },
+      { id: "d115", category: "diamond", name: "115 Diamond", price: 82 },
+      { id: "d240", category: "diamond", name: "240 Diamond", price: 162 },
+      { id: "d355", category: "diamond", name: "355 Diamond", price: 242 },
+      { id: "d480", category: "diamond", name: "480 Diamond", price: 322 },
+      { id: "d610", category: "diamond", name: "610 Diamond", price: 405 },
+      { id: "d850", category: "diamond", name: "850 Diamond", price: 565 },
+      { id: "d1240", category: "diamond", name: "1240 Diamond", price: 810 },
+      { id: "d2530", category: "diamond", name: "2530 Diamond", price: 1620 },
+      { id: "d5060", category: "diamond", name: "5060 Diamond", price: 3220 },
+      { id: "m_weekly", category: "membership", name: "Weekly Membership", price: 160 },
+      { id: "m_monthly", category: "membership", name: "Monthly Membership", price: 790 },
+      { id: "m_combo", category: "membership", name: "Weekly + Monthly Combo", price: 940 },
+      { id: "l_pass", category: "levelup", name: "Full Level Up Pass", price: 190 }
+    ];
+
+    let packages = [...defaultPackages];
+    let currentCategory = "diamond";
+    let selectedPkg = null;
+    let paymentMethod = "wallet";
+    let directGateway = "bKash";
+    let modalMethod = "bKash";
+    let currentUser = null;
+    let userBalance = 0;
+    let allDeposits = [];
+    let allOrders = [];
+
+    // Toast Helper
+    window.showToast = (msg, isError = false) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = `fixed top-16 right-4 z-50 text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border max-w-xs ${
+        isError ? "bg-rose-600 text-white border-rose-500" : "bg-slate-900 text-amber-400 border-slate-700"
+      }`;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3500);
+    };
+
+    // Copy Phone Number
+    window.copyNumber = (num, btn) => {
+      navigator.clipboard.writeText(num).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "কপি হয়েছে ✓";
+        showToast("নম্বর কপি হয়েছে: " + num);
+        setTimeout(() => (btn.textContent = orig), 2000);
       });
-      $("orderMsg").className="status ok"; $("orderMsg").textContent="অর্ডার জমা হয়েছে। Admin যাচাই করার পর স্ট্যাটাস আপডেট হবে।";
-      $("orderForm").reset(); await loadHistory();
-    }catch(err){
-      console.error(err); $("orderMsg").className="status error"; $("orderMsg").textContent="অর্ডার জমা হয়নি: "+err.message;
-    }finally{$("submitOrder").disabled = !LIVE_ORDERS_ENABLED;}
-  });
+    };
 
-  function formatDate(ts){
-    if(!ts || !ts.toDate) return "সময় নির্ধারিত হচ্ছে";
-    return ts.toDate().toLocaleString("bn-BD");
-  }
-  function statusLabel(s){ return s==="approved"?"Approved":s==="rejected"?"Rejected":"Pending"; }
+    // Listen to custom package prices in Firestore
+    onSnapshot(collection(db, "packages"), (snap) => {
+      if (!snap.empty) {
+        const priceMap = {};
+        snap.forEach((d) => (priceMap[d.id] = d.data().price));
+        packages = defaultPackages.map((p) => ({
+          ...p,
+          price: priceMap[p.id] !== undefined ? Number(priceMap[p.id]) : p.price
+        }));
+      }
+      renderPackages();
+    });
 
-  async function loadHistory(){
-    if(!currentUser) return;
-    $("historyList").textContent="লোড হচ্ছে…";
-    try{
-      const q = query(collection(db,"orders"),where("userId","==",currentUser.uid));
-      const snap = await getDocs(q);
-      const rows = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-      $("historyList").replaceChildren();
-      if(!rows.length){$("historyList").textContent="এখনো কোনো অর্ডার নেই।";return;}
-      rows.forEach(o=>{
-        const div=document.createElement("div");div.className="order";
-        const top=document.createElement("div");top.className="order-top";
-        const name=document.createElement("b");name.textContent=o.packageName||"Order";
-        const pill=document.createElement("span");pill.className="pill "+(o.status||"pending");pill.textContent=statusLabel(o.status);
-        top.append(name,pill);
-        const details=document.createElement("div");details.className="small muted";
-        details.textContent=`UID: ${o.playerUid||"—"} • ৳${o.amount||0} • ${formatDate(o.createdAt)}`;
-        div.append(top,details);$("historyList").appendChild(div);
+    // Render Packages
+    window.renderPackages = () => {
+      const grid = document.getElementById("packagesGrid");
+      const filtered = packages.filter((p) => p.category === currentCategory);
+      grid.innerHTML = filtered
+        .map((pkg) => {
+          const isSel = selectedPkg && selectedPkg.id === pkg.id;
+          return `
+            <div onclick="selectPackage('${pkg.id}')" class="pkg-card ${isSel ? "pkg-selected" : "bg-slate-50 border border-slate-200"} rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-gem text-amber-500 text-sm"></i>
+                <span class="font-bold text-xs sm:text-sm text-slate-800">${pkg.name}</span>
+              </div>
+              <div class="text-right">
+                <span class="inline-block bg-slate-900 text-amber-400 font-extrabold text-xs px-2.5 py-1 rounded-lg">৳${pkg.price}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    };
+
+    window.filterCategory = (cat) => {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach((el) => {
+        el.className = "cat-tab bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap";
       });
-    }catch(e){$("historyList").textContent="অর্ডার লোড করা যায়নি: "+e.message;}
-  }
-  $("refreshHistory").addEventListener("click",loadHistory);
+      document.getElementById("tab-" + cat).className =
+        "cat-tab bg-slate-900 text-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap";
+      renderPackages();
+    };
 
-  async function loadAdmin(){
-    if(!currentUser || currentUser.uid!==ADMIN_UID) return;
-    $("adminList").textContent="লোড হচ্ছে…";
-    try{
-      const snap=await getDocs(collection(db,"orders"));
-      const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-      $("adminList").replaceChildren();
-      if(!rows.length){$("adminList").textContent="কোনো অর্ডার নেই।";return;}
-      rows.forEach(o=>{
-        const div=document.createElement("div");div.className="order";
-        const title=document.createElement("b");title.textContent=`${o.packageName||"Order"} — ৳${o.amount||0}`;
-        const detail=document.createElement("div");detail.className="small muted";
-        detail.textContent=`UID: ${o.playerUid||"—"} | User: ${o.userEmail||o.userId||"—"} | ${o.paymentMethod||"—"} | Sender: ${o.senderNumber||"—"} | TrxID: ${o.transactionId||"—"} | Last 4: ${o.senderLast4||"—"}`;
-        const status=document.createElement("div");status.className="small";status.textContent="Status: "+statusLabel(o.status);
-        const actions=document.createElement("div");actions.style="display:flex;gap:8px;margin-top:8px";
-        for(const [label,value] of [["Approve","approved"],["Reject","rejected"]]){
-          const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=label;
-          btn.addEventListener("click",async()=>{
-            if(!confirm(label+" this order?"))return;
-            try{await updateDoc(doc(db,"orders",o.id),{status:value,reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});await loadAdmin();await loadHistory();}
-            catch(e){alert("Update failed: "+e.message);}
-          });actions.appendChild(btn);
+    window.selectPackage = (id) => {
+      selectedPkg = packages.find((p) => p.id === id);
+      document.getElementById("summaryPkg").textContent = selectedPkg.name;
+      document.getElementById("summaryPrice").textContent = "৳" + selectedPkg.price;
+      renderPackages();
+    };
+
+    document.getElementById("playerUidInput").addEventListener("input", (e) => {
+      document.getElementById("summaryUid").textContent = e.target.value.trim() || "-";
+    });
+
+    window.selectPaymentMethod = (method) => {
+      paymentMethod = method;
+      document.getElementById("pay-wallet").classList.toggle("pay-selected", method === "wallet");
+      document.getElementById("pay-instant").classList.toggle("pay-selected", method === "instant");
+      document.getElementById("directPayBox").classList.toggle("hidden", method !== "instant");
+    };
+
+    window.setDirectGateway = (gw) => {
+      directGateway = gw;
+      document.getElementById("gw-bkash").className =
+        gw === "bKash"
+          ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-pink-600 text-white"
+          : "flex-1 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700";
+      document.getElementById("gw-nagad").className =
+        gw === "Nagad"
+          ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white"
+          : "flex-1 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700";
+    };
+
+    window.selectModalMethod = (m) => {
+      modalMethod = m;
+      document.getElementById("modalMethodLabel").textContent = m;
+      document.getElementById("modal-bkash").className =
+        m === "bKash"
+          ? "py-2.5 rounded-xl font-bold text-sm bg-pink-600 text-white shadow"
+          : "py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 border border-slate-300";
+      document.getElementById("modal-nagad").className =
+        m === "Nagad"
+          ? "py-2.5 rounded-xl font-bold text-sm bg-orange-600 text-white shadow"
+          : "py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 border border-slate-300";
+    };
+
+    // Auth Handlers
+    window.handleGoogleLogin = async () => {
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("সফলভাবে লগইন হয়েছে!");
+      } catch (err) {
+        console.error(err);
+        showToast("লগইন সমস্যা: " + err.message, true);
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+      showToast("লগআউট সম্পন্ন হয়েছে");
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById("loginBtn").classList.add("hidden");
+        document.getElementById("userProfileMenu").classList.remove("hidden");
+        document.getElementById("walletBox").classList.remove("hidden");
+        document.getElementById("ordersBtn").classList.remove("hidden");
+        document.getElementById("userAvatar").src = user.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.displayName || "User");
+
+        if (user.email === ADMIN_EMAIL) {
+          document.getElementById("adminBtn").classList.remove("hidden");
+          initAdminListeners();
+        } else {
+          document.getElementById("adminBtn").classList.add("hidden");
         }
-        div.append(title,detail,status,actions);$("adminList").appendChild(div);
+
+        const userRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            name: user.displayName || "User",
+            email: user.email,
+            balance: 0,
+            createdAt: serverTimestamp()
+          });
+        }
+
+        onSnapshot(userRef, (docSnap) => {
+          if (docSnap.exists()) {
+            userBalance = Number(docSnap.data().balance || 0);
+            document.getElementById("userBalance").textContent = "৳" + userBalance;
+            document.getElementById("checkoutWalletBal").textContent = "Balance: ৳" + userBalance;
+          }
+        });
+      } else {
+        document.getElementById("loginBtn").classList.remove("hidden");
+        document.getElementById("userProfileMenu").classList.add("hidden");
+        document.getElementById("walletBox").classList.add("hidden");
+        document.getElementById("ordersBtn").classList.add("hidden");
+        document.getElementById("adminBtn").classList.add("hidden");
+        userBalance = 0;
+        document.getElementById("checkoutWalletBal").textContent = "Balance: ৳0";
+      }
+    });
+
+    // Submit Add Money
+    window.submitAddMoney = async () => {
+      if (!currentUser) {
+        showToast("আগে Google দিয়ে লগইন করুন!", true);
+        return;
+      }
+      const amount = Number(document.getElementById("depositAmount").value);
+      const trxId = document.getElementById("depositTrxId").value.trim().toUpperCase();
+
+      if (!amount || amount < 10) {
+        showToast("সর্বনিম্ন ১০ টাকা দিন!", true);
+        return;
+      }
+      if (trxId.length < 5) {
+        showToast("সঠিক Transaction ID দিন!", true);
+        return;
+      }
+
+      const btn = document.getElementById("submitDepositBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        await addDoc(collection(db, "deposits"), {
+          uid: currentUser.uid,
+          userEmail: currentUser.email,
+          userName: currentUser.displayName || "User",
+          method: modalMethod,
+          amount,
+          trxId,
+          status: "Pending",
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("depositAmount").value = "";
+        document.getElementById("depositTrxId").value = "";
+        closeModal("addMoneyModal");
+        showToast("অ্যাড মানি রিকোয়েস্ট সফল! অ্যাডমিন চেক করে ব্যালেন্স যোগ করে দেবেন।");
+      } catch (err) {
+        showToast("সমস্যা হয়েছে: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Add Money";
+      }
+    };
+
+    // Place Diamond Order
+    window.placeOrder = async () => {
+      if (!currentUser) {
+        showToast("অর্ডার করতে আগে Google দিয়ে লগইন করুন!", true);
+        return;
+      }
+      const playerUid = document.getElementById("playerUidInput").value.trim();
+      if (!playerUid || playerUid.length < 5) {
+        showToast("সঠিক Free Fire Player UID দিন!", true);
+        return;
+      }
+      if (!selectedPkg) {
+        showToast("একটি ডায়মন্ড প্যাকেজ সিলেক্ট করুন!", true);
+        return;
+      }
+
+      const btn = document.getElementById("buyNowBtn");
+      btn.disabled = true;
+
+      try {
+        if (paymentMethod === "wallet") {
+          if (userBalance < selectedPkg.price) {
+            showToast("ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই! আগে Add Money করুন।", true);
+            btn.disabled = false;
+            return;
+          }
+          await updateDoc(doc(db, "users", currentUser.uid), {
+            balance: increment(-selectedPkg.price)
+          });
+          await addDoc(collection(db, "orders"), {
+            uid: currentUser.uid,
+            userEmail: currentUser.email,
+            playerUid,
+            packageName: selectedPkg.name,
+            price: selectedPkg.price,
+            paymentMethod: "Wallet",
+            trxId: "WALLET_PAY",
+            status: "Pending",
+            createdAt: serverTimestamp()
+          });
+          showToast("অর্ডার সফল হয়েছে! ১-৫ মিনিটের মধ্যে ডায়মন্ড পৌঁছে যাবে।");
+        } else {
+          const trxId = document.getElementById("directTrxId").value.trim().toUpperCase();
+          if (trxId.length < 5) {
+            showToast("সেন্ড মানি করার পর পাওয়া TrxID দিন!", true);
+            btn.disabled = false;
+            return;
+          }
+          await addDoc(collection(db, "orders"), {
+            uid: currentUser.uid,
+            userEmail: currentUser.email,
+            playerUid,
+            packageName: selectedPkg.name,
+            price: selectedPkg.price,
+            paymentMethod: directGateway,
+            trxId,
+            status: "Pending",
+            createdAt: serverTimestamp()
+          });
+          document.getElementById("directTrxId").value = "";
+          showToast("অর্ডার রিকোয়েস্ট জমা হয়েছে! পেমেন্ট ভেরিফাই করে ডায়মন্ড দেওয়া হবে।");
+        }
+      } catch (err) {
+        showToast("অর্ডার ব্যর্থ হয়েছে: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    // Modals & User History
+    window.openAddMoneyModal = () => {
+      if (!currentUser) {
+        showToast("আগে Google দিয়ে লগইন করুন!", true);
+        return;
+      }
+      document.getElementById("addMoneyModal").classList.remove("hidden");
+    };
+
+    window.openOrdersModal = () => {
+      if (!currentUser) {
+        showToast("আগে Google দিয়ে লগইন করুন!", true);
+        return;
+      }
+      document.getElementById("ordersModal").classList.remove("hidden");
+      const container = document.getElementById("ordersListContainer");
+      container.innerHTML = "<p class='text-center text-slate-500 py-4'>লোড হচ্ছে...</p>";
+
+      const qOrders = query(collection(db, "orders"), where("uid", "==", currentUser.uid));
+      onSnapshot(qOrders, (snap) => {
+        let html = "<h4 class='font-bold text-slate-800 mb-2'>Diamond Orders:</h4>";
+        if (snap.empty) {
+          html += "<p class='text-slate-400 mb-4'>কোনো অর্ডার পাওয়া যায়নি।</p>";
+        } else {
+          snap.forEach((d) => {
+            const o = d.data();
+            const badge =
+              o.status === "Completed"
+                ? "bg-emerald-100 text-emerald-700"
+                : o.status === "Cancelled"
+                ? "bg-rose-100 text-rose-700"
+                : "bg-amber-100 text-amber-700";
+            html += `
+              <div class="border border-slate-200 rounded-xl p-3 mb-2 flex justify-between items-center">
+                <div>
+                  <p class="font-bold text-slate-800">${o.packageName} (৳${o.price})</p>
+                  <p class="text-slate-500">UID: ${o.playerUid} | ${o.paymentMethod}</p>
+                </div>
+                <span class="${badge} font-bold px-2.5 py-1 rounded-lg">${o.status}</span>
+              </div>
+            `;
+          });
+        }
+
+        const qDeps = query(collection(db, "deposits"), where("uid", "==", currentUser.uid));
+        onSnapshot(qDeps, (dSnap) => {
+          let depHtml = "<h4 class='font-bold text-slate-800 mt-4 mb-2'>Add Money History:</h4>";
+          if (dSnap.empty) {
+            depHtml += "<p class='text-slate-400'>কোনো অ্যাড মানি হিস্ট্রি নেই।</p>";
+          } else {
+            dSnap.forEach((docItem) => {
+              const dep = docItem.data();
+              const badge =
+                dep.status === "Approved"
+                  ? "bg-emerald-100 text-emerald-700"
+                  : dep.status === "Rejected"
+                  ? "bg-rose-100 text-rose-700"
+                  : "bg-amber-100 text-amber-700";
+              depHtml += `
+                <div class="border border-slate-200 rounded-xl p-3 mb-2 flex justify-between items-center">
+                  <div>
+                    <p class="font-bold text-slate-800">৳${dep.amount} (${dep.method})</p>
+                    <p class="text-slate-500">TrxID: ${dep.trxId}</p>
+                  </div>
+                  <span class="${badge} font-bold px-2.5 py-1 rounded-lg">${dep.status}</span>
+                </div>
+              `;
+            });
+          }
+          container.innerHTML = html + depHtml;
+        });
       });
-    }catch(e){$("adminList").textContent="Admin data লোড হয়নি: "+e.message;}
-  }
-  $("refreshAdmin").addEventListener("click",loadAdmin);
-</script>
+    };
+
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+    window.showHome = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // ADMIN PANEL LOGIC
+    let currentAdminTab = "deposits";
+    function initAdminListeners() {
+      onSnapshot(collection(db, "deposits"), (snap) => {
+        allDeposits = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminTab();
+      });
+      onSnapshot(collection(db, "orders"), (snap) => {
+        allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminTab();
+      });
+    }
+
+    window.openAdminModal = () => {
+      document.getElementById("adminModal").classList.remove("hidden");
+      renderAdminTab();
+    };
+
+    window.switchAdminTab = (tab) => {
+      currentAdminTab = tab;
+      ["deposits", "orders", "prices"].forEach((t) => {
+        document.getElementById("adTab-" + t).className =
+          t === tab
+            ? "bg-slate-900 text-amber-400 text-xs font-bold px-3.5 py-2 rounded-lg"
+            : "bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg";
+      });
+      renderAdminTab();
+    };
+
+    window.renderAdminTab = () => {
+      const box = document.getElementById("adminContent");
+      if (currentAdminTab === "deposits") {
+        if (allDeposits.length === 0) {
+          box.innerHTML = "<p class='text-center text-slate-500 py-6'>কোনো Add Money রিকোয়েস্ট নেই।</p>";
+          return;
+        }
+        box.innerHTML = allDeposits
+          .map(
+            (d) => `
+          <div class="border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900">${d.userName} (${d.userEmail})</p>
+              <p class="text-slate-600 mt-0.5">Method: <b>${d.method}</b> | Amount: <b class="text-emerald-600">৳${d.amount}</b> | TrxID: <b class="text-blue-600">${d.trxId}</b></p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 font-bold">${d.status}</span>
+            </div>
+            ${
+              d.status === "Pending"
+                ? `<div class="flex gap-2">
+                    <button onclick="approveDeposit('${d.id}', '${d.uid}', ${d.amount})" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg">Approve</button>
+                    <button onclick="rejectDeposit('${d.id}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg">Reject</button>
+                  </div>`
+                : ""
+            }
+          </div>
+        `
+          )
+          .join("");
+      } else if (currentAdminTab === "orders") {
+        if (allOrders.length === 0) {
+          box.innerHTML = "<p class='text-center text-slate-500 py-6'>কোনো ডায়মন্ড অর্ডার নেই।</p>";
+          return;
+        }
+        box.innerHTML = allOrders
+          .map(
+            (o) => `
+          <div class="border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900">${o.packageName} - ৳${o.price}</p>
+              <p class="text-slate-700">Player UID: <b class="text-amber-600 select-all">${o.playerUid}</b></p>
+              <p class="text-slate-500">User: ${o.userEmail} | Pay: ${o.paymentMethod} (${o.trxId})</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 font-bold">${o.status}</span>
+            </div>
+            ${
+              o.status === "Pending"
+                ? `<div class="flex gap-2">
+                    <button onclick="completeOrder('${o.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg">Complete</button>
+                    <button onclick="cancelOrder('${o.id}', '${o.uid}', ${o.price}, '${o.paymentMethod}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-lg">Cancel</button>
+                  </div>`
+                : ""
+            }
+          </div>
+        `
+          )
+          .join("");
+      } else if (currentAdminTab === "prices") {
+        box.innerHTML = packages
+          .map(
+            (p) => `
+          <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3">
+            <span class="font-bold text-slate-800">${p.name}</span>
+            <div class="flex items-center gap-2">
+              <input id="priceInput-${p.id}" type="number" value="${p.price}" class="w-24 px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold" />
+              <button onclick="updatePkgPrice('${p.id}')" class="bg-slate-900 text-amber-400 font-bold px-3 py-1.5 rounded-lg">Save</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+    };
+
+    window.approveDeposit = async (depId, uid, amount) => {
+      await updateDoc(doc(db, "deposits", depId), { status: "Approved" });
+      await updateDoc(doc(db, "users", uid), { balance: increment(Number(amount)) });
+      showToast("Deposit Approved ও ব্যালেন্স যোগ হয়েছে!");
+    };
+
+    window.rejectDeposit = async (depId) => {
+      await updateDoc(doc(db, "deposits", depId), { status: "Rejected" });
+      showToast("Deposit Rejected করা হয়েছে।");
+    };
+
+    window.completeOrder = async (orderId) => {
+      await updateDoc(doc(db, "orders", orderId), { status: "Completed" });
+      showToast("Order Completed!");
+    };
+
+    window.cancelOrder = async (orderId, uid, price, method) => {
+      await updateDoc(doc(db, "orders", orderId), { status: "Cancelled" });
+      if (method === "Wallet") {
+        await updateDoc(doc(db, "users", uid), { balance: increment(Number(price)) });
+        showToast("Order Cancelled ও টাকা ওয়ালেটে ফেরত দেওয়া হয়েছে।");
+      } else {
+        showToast("Order Cancelled!");
+      }
+    };
+
+    window.updatePkgPrice = async (pkgId) => {
+      const newPrice = Number(document.getElementById("priceInput-" + pkgId).value);
+      if (!newPrice || newPrice <= 0) return;
+      await setDoc(doc(db, "packages", pkgId), { price: newPrice }, { merge: true });
+      showToast("প্যাকেজের দাম আপডেট হয়েছে!");
+    };
+
+    renderPackages();
+  </script>
 </body>
 </html>
